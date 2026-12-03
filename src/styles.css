@@ -1,0 +1,488 @@
+:root {
+  --bg: #f6f3ec;
+  --surface: #fffdf9;
+  --ink: #221f1b;
+  --muted: #7c736a;
+  --line: #e6dfd3;
+  --accent: #b8452f;
+  --accent-soft: rgba(184, 69, 47, 0.14);
+  --ok: #40704f;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  background: radial-gradient(1200px 620px at 10% -10%, #fffdf8 0%, #f6f3ec 48%, #eee8db 100%);
+  color: var(--ink);
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial,
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.app {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 30px 24px 56px;
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+}
+
+/* Header */
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 22px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.brand .mark {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  background: #221f1b;
+  color: #f6f3ec;
+  display: grid;
+  place-items: center;
+  font-family: Georgia, "Iowan Old Style", serif;
+  font-style: italic;
+  font-size: 22px;
+}
+
+.brand h1 {
+  margin: 0;
+  font-family: Georgia, "Iowan Old Style", "Times New Roman", serif;
+  font-size: 24px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.brand p {
+  margin: 3px 0 0;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.actions {
+  display: flex;
+  gap: 8px;
+}
+
+.ghost {
+  background: transparent;
+  border: 1px solid var(--line);
+  color: var(--ink);
+  padding: 8px 14px;
+  border-radius: 10px;
+  font-size: 13px;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.ghost:hover {
+  background: #fffdf9;
+  border-color: #d3c9b8;
+}
+
+.primary {
+  background: #221f1b;
+  border: 1px solid #221f1b;
+  color: #f8f5ef;
+  padding: 9px 14px;
+  border-radius: 10px;
+  font-size: 13px;
+  transition: background 0.15s ease;
+}
+
+.primary:hover:not(:disabled) {
+  background: #3a342d;
+}
+
+.primary:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* Layout */
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 364px;
+  gap: 20px;
+  align-items: start;
+}
+
+@media (max-width: 1000px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Editor card */
+.editor-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  box-shadow: 0 22px 48px -36px rgba(45, 38, 28, 0.6);
+  overflow: hidden;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border-bottom: 1px solid var(--line);
+}
+
+.stat {
+  padding: 14px 18px;
+  border-right: 1px solid var(--line);
+}
+
+.stat:last-child {
+  border-right: 0;
+}
+
+.stat span {
+  display: block;
+  font-size: 10.5px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.stat strong {
+  display: block;
+  margin-top: 5px;
+  font-family: Georgia, "Iowan Old Style", serif;
+  font-size: 21px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.stat strong.bad {
+  color: var(--accent);
+}
+
+.stat strong.good {
+  color: var(--ok);
+}
+
+@media (max-width: 560px) {
+  .stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .stat:nth-child(2) {
+    border-right: 0;
+  }
+  .stat:nth-child(-n + 2) {
+    border-bottom: 1px solid var(--line);
+  }
+}
+
+.editor {
+  position: relative;
+  height: min(56vh, 520px);
+  background: var(--surface);
+}
+
+.editor textarea,
+.overlay {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  border: 0;
+  padding: 24px 26px;
+  font-family: Georgia, "Iowan Old Style", "Times New Roman", serif;
+  font-size: 17px;
+  line-height: 1.8;
+  letter-spacing: 0;
+  white-space: pre-wrap;
+  overflow-wrap: break-word;
+  word-break: normal;
+  tab-size: 4;
+}
+
+.editor textarea {
+  z-index: 2;
+  background: transparent;
+  color: var(--ink);
+  caret-color: var(--accent);
+  resize: none;
+  outline: none;
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+
+.editor textarea::-webkit-scrollbar {
+  width: 0;
+  height: 0;
+}
+
+.editor textarea::placeholder {
+  color: #b3a897;
+}
+
+.editor textarea::selection {
+  background: rgba(184, 69, 47, 0.22);
+}
+
+.overlay {
+  z-index: 1;
+  overflow: hidden;
+  color: transparent;
+  pointer-events: none;
+  user-select: none;
+}
+
+.hit {
+  color: transparent;
+  background: var(--accent-soft);
+  border-radius: 3px;
+  text-decoration: underline wavy rgba(184, 69, 47, 0.62);
+  text-decoration-skip-ink: none;
+  text-underline-offset: 4px;
+}
+
+.hit.is-active {
+  background: rgba(184, 69, 47, 0.3);
+}
+
+.editor-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 12px 18px;
+  border-top: 1px solid var(--line);
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.chips {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: #f2ece1;
+  border-radius: 999px;
+  padding: 3px 5px 3px 10px;
+  font-size: 11.5px;
+  color: #5b5349;
+}
+
+.chip button {
+  border: 0;
+  background: transparent;
+  color: #94897b;
+  font-size: 13px;
+  line-height: 1;
+  padding: 2px 5px;
+  border-radius: 999px;
+}
+
+.chip button:hover {
+  background: #e6dccc;
+  color: #5b5349;
+}
+
+/* Side panel */
+.panel {
+  position: sticky;
+  top: 24px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 20px;
+  box-shadow: 0 22px 48px -40px rgba(45, 38, 28, 0.5);
+}
+
+@media (max-width: 1000px) {
+  .panel {
+    position: static;
+  }
+}
+
+.eyebrow {
+  margin: 0 0 6px;
+  font-size: 10.5px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.word {
+  margin: 0;
+  font-family: Georgia, "Iowan Old Style", serif;
+  font-style: italic;
+  font-size: 30px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  overflow-wrap: anywhere;
+}
+
+.overview .word {
+  font-style: normal;
+  font-size: 22px;
+}
+
+.meta {
+  margin: 6px 0 16px;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+.section-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--line);
+  font-size: 10.5px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.section-head .hint {
+  font-size: 11px;
+  letter-spacing: 0;
+  text-transform: none;
+  color: #a89e90;
+}
+
+.suggestions {
+  list-style: none;
+  margin: 8px 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.suggestion {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 9px 10px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  background: transparent;
+  text-align: left;
+}
+
+.suggestion:hover {
+  background: #f7f2e8;
+  border-color: #e9e0d0;
+}
+
+.suggestion .cand {
+  font-family: Georgia, "Iowan Old Style", serif;
+  font-size: 16px;
+  color: var(--ink);
+}
+
+.suggestion .metrics {
+  display: flex;
+  gap: 6px;
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  color: #8d8375;
+  white-space: nowrap;
+}
+
+.suggestion .metrics span {
+  background: #f2ece1;
+  border-radius: 6px;
+  padding: 2px 6px;
+}
+
+.row {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 16px;
+}
+
+.note {
+  margin: 14px 0 0;
+  font-size: 11.5px;
+  line-height: 1.65;
+  color: #9c9285;
+}
+
+.note strong {
+  font-weight: 600;
+  color: #7c736a;
+}
+
+.empty {
+  margin: 12px 0 0;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.list {
+  max-height: 420px;
+  overflow-y: auto;
+  margin-top: 4px;
+}
+
+.word-row {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 9px 4px;
+  border: 0;
+  border-bottom: 1px solid #f1ebe0;
+  background: transparent;
+  text-align: left;
+}
+
+.word-row:hover {
+  background: #f9f4eb;
+}
+
+.word-row .w {
+  font-family: Georgia, "Iowan Old Style", serif;
+  font-size: 15.5px;
+  color: var(--ink);
+  text-decoration: underline wavy rgba(184, 69, 47, 0.5);
+  text-underline-offset: 3px;
+}
+
+.word-row .count {
+  font-size: 11px;
+  color: #8d8375;
+  background: #f2ece1;
+  border-radius: 999px;
+  padding: 2px 7px;
+}
